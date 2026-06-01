@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN Finance — Financiering op maat</title>
+<meta name="description" content="CN Finance is uw onafhankelijke intermediair in hypotheken, zakelijke leningen en vastgoedfinanciering. Snel, transparant en persoonlijk — toegang tot meer dan 30 geldverstrekkers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1628;
+  --navy-mid:#132040;
+  --gold:#c9973a;
+  --gold-light:#e8b85c;
+  --cream:#f5f0e8;
+  --muted:#8a9ab5;
+  --border:rgba(201,151,58,0.18);
+
+  --space-xs:0.4rem;
+  --space-sm:0.7rem;
+  --space-md:1rem;
+  --space-lg:1.6rem;
+  --space-xl:2.8rem;
+  --space-2xl:5rem;
+  --space-3xl:7rem;
+  --space-hero:10rem;
+
+  --maxw:1200px;
+  --radius:2px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--navy);
+  color:var(--cream);
+  font-family:'DM Sans',-apple-system,sans-serif;
+  font-weight:400;
+  line-height:1.65;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.1;}
+
+a{color:inherit;text-decoration:none;}
+
+.wrap{
+  width:90%;
+  max-width:var(--maxw);
+  margin:0 auto;
+}
+
+/* ============ EYEBROW ============ */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:0.75rem;
+  font-size:0.75rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:400;
+  margin-bottom:var(--space-md);
+}
+.eyebrow::before{
+  content:"";
+  display:inline-block;
+  width:28px;
+  height:1px;
+  background:var(--gold);
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-block;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  padding:0.95rem 2rem;
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border:1px solid transparent;
+  min-height:44px;
+  line-height:1.4;
+}
+.btn-primary{
+  background:var(--gold);
+  color:var(--navy);
+  border-color:var(--gold);
+}
+.btn-primary:hover{
+  background:var(--gold-light);
+  border-color:var(--gold-light);
+  transform:translateY(-2px);
+}
+.btn-secondary{
+  background:transparent;
+  color:var(--cream);
+  border-color:var(--border);
+}
+.btn-secondary:hover{
+  border-color:var(--gold);
+  color:var(--gold-light);
+  transform:translateY(-2px);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--gold);
+  padding:0.5rem 0;
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  font-weight:500;
+  transition:color 0.2s ease, gap 0.2s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:0.4rem;
+}
+.btn-ghost:hover{color:var(--gold-light);gap:0.7rem;}
+
+/* ============ NAV ============ */
+nav{
+  position:fixed;
+  top:0;left:0;
+  width:100vw;
+  height:64px;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  background:rgba(10,22,40,0.72);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s ease;
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;width:90%;}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;letter-spacing:0.01em;}
+.logo .cn{color:#fff;}
+.logo .fin{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2.2rem;}
+.nav-links a{
+  font-size:0.82rem;
+  letter-spacing:0.04em;
+  color:var(--muted);
+  transition:color 0.2s ease;
+  position:relative;
+}
+.nav-links a:hover{color:var(--cream);}
+.nav-links .btn{padding:0.6rem 1.3rem;min-height:auto;}
+.nav-toggle{display:none;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding:var(--space-hero) 0 var(--space-2xl);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 78% 18%, rgba(201,151,58,0.10), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 12% 90%, rgba(19,32,64,0.9), transparent 55%);
+}
+.hero-rings{position:absolute;top:-10%;right:-8%;width:680px;height:680px;z-index:0;pointer-events:none;}
+.hero-rings span{
+  position:absolute;inset:0;margin:auto;border:1px solid var(--border);border-radius:50%;
+  animation:pulse 8s ease-in-out infinite;
+}
+.hero-rings span:nth-child(1){width:680px;height:680px;}
+.hero-rings span:nth-child(2){width:500px;height:500px;animation-delay:-2s;}
+.hero-rings span:nth-child(3){width:320px;height:320px;animation-delay:-4s;}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.04);opacity:0.5;}
+}
+.hero .wrap{position:relative;z-index:2;}
+.hero-content{max-width:780px;}
+.hero h1{
+  font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:900;
+  margin:var(--space-md) 0 var(--space-lg);
+}
+.hero h1 .gold{color:var(--gold);}
+.hero-sub{
+  font-size:1.15rem;
+  font-weight:300;
+  color:var(--muted);
+  max-width:560px;
+  margin-bottom:var(--space-xl);
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:var(--space-2xl);}
+.hero-usps{
+  display:flex;flex-wrap:wrap;gap:0.8rem 2rem;
+  padding-top:var(--space-lg);
+  border-top:1px solid var(--border);
+  max-width:680px;
+}
+.hero-usps li{
+  list-style:none;
+  font-size:0.9rem;
+  color:var(--cream);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.hero-usps li::before{content:"✦";color:var(--gold);font-size:0.8rem;}
+
+/* ============ STATS ============ */
+.stats{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--navy-mid);
+  padding:var(--space-2xl) 0;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.stat{
+  background:var(--navy-mid);
+  padding:var(--space-xl) var(--space-lg);
+  text-align:center;
+}
+.stat .num{
+  font-family:'Playfair Display',serif;
+  font-weight:900;
+  font-size:clamp(2.4rem,4vw,3.2rem);
+  color:var(--gold);
+  line-height:1;
+  display:block;
+}
+.stat .label{
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--muted);
+  margin-top:var(--space-sm);
+  display:block;
+}
+
+/* ============ SECTION ============ */
+section{padding:var(--space-3xl) 0;}
+.section-head{max-width:680px;margin-bottom:var(--space-2xl);}
+.section-head h2{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:700;
+  margin-bottom:var(--space-md);
+}
+.section-head p{color:var(--muted);font-size:1.05rem;font-weight:300;}
+
+/* ============ PRODUCT CARDS ============ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.card{
+  background:var(--navy);
+  padding:var(--space-xl);
+  position:relative;
+  transition:background 0.3s ease;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold);
+  transform:scaleY(0);
+  transform-origin:top;
+  transition:transform 0.35s ease;
+}
+.card:hover{background:var(--navy-mid);}
+.card:hover::before{transform:scaleY(1);}
+.icon-box{
+  width:48px;height:48px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  color:var(--gold);
+  margin-bottom:var(--space-lg);
+  transition:border-color 0.3s ease;
+}
+.card:hover .icon-box{border-color:var(--gold);}
+.card h3{font-size:1.3rem;font-weight:700;margin-bottom:var(--space-sm);}
+.card p{color:var(--muted);font-size:0.92rem;margin-bottom:var(--space-lg);}
+
+/* ============ TERECHT VOOR (lijst) ============ */
+.terecht{background:var(--navy-mid);}
+.terecht-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-2xl);align-items:start;}
+.terecht-list{
+  columns:2;column-gap:var(--space-xl);
+}
+.terecht-list li{
+  list-style:none;
+  padding:0.7rem 0 0.7rem 1.5rem;
+  position:relative;
+  font-size:0.95rem;
+  border-bottom:1px solid var(--border);
+  break-inside:avoid;
+}
+.terecht-list li::before{content:"›";position:absolute;left:0;color:var(--gold);font-weight:500;}
+
+/* ============ PROCES ============ */
+.proces{position:relative;}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.step{
+  background:var(--navy);
+  padding:var(--space-xl);
+  position:relative;
+}
+.step .step-num{
+  font-family:'Playfair Display',serif;
+  font-weight:900;
+  font-size:2.4rem;
+  color:var(--border);
+  line-height:1;
+  display:block;
+  margin-bottom:var(--space-md);
+}
+.step h4{font-size:1rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:500;font-family:'DM Sans',sans-serif;margin-bottom:0.3rem;}
+.step .step-tag{font-size:0.78rem;color:var(--gold);margin-bottom:var(--space-md);display:block;}
+.step ul{padding-left:0;}
+.step ul li{list-style:none;font-size:0.88rem;color:var(--muted);padding:0.35rem 0 0.35rem 1.1rem;position:relative;}
+.step ul li::before{content:"–";position:absolute;left:0;color:var(--gold);}
+
+/* ============ WAAROM ============ */
+.waarom{background:var(--navy-mid);}
+.values{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:var(--space-xl);
+}
+.value{padding:var(--space-lg) 0;}
+.value .icon-box{margin-bottom:var(--space-md);}
+.value h3{font-size:1.2rem;font-weight:700;margin-bottom:var(--space-sm);}
+.value p{color:var(--muted);font-size:0.92rem;}
+
+/* ============ REVIEWS ============ */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+  gap:var(--space-lg);
+}
+.review{
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:var(--space-xl);
+  position:relative;
+  background:var(--navy);
+}
+.review .quote-mark{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  color:var(--gold);
+  opacity:0.35;
+  line-height:1;
+  display:block;
+  margin-bottom:var(--space-sm);
+}
+.review p{font-size:1.02rem;margin-bottom:var(--space-lg);font-style:italic;}
+.review-author{display:flex;align-items:center;gap:0.9rem;}
+.avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--navy-mid);
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;font-weight:500;color:var(--gold);
+  letter-spacing:0.03em;flex-shrink:0;
+}
+.review-author .name{font-weight:500;font-size:0.95rem;}
+.review-author .role{font-size:0.8rem;color:var(--muted);}
+
+/* ============ GELDVERSTREKKERS ============ */
+.lenders{background:var(--navy-mid);text-align:center;}
+.lenders .section-head{margin:0 auto var(--space-xl);text-align:center;}
+.lenders .eyebrow{justify-content:center;}
+.lender-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.lender{
+  background:var(--navy-mid);
+  padding:var(--space-lg);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--muted);
+  transition:color 0.3s ease,background 0.3s ease;
+  min-height:80px;
+}
+.lender:hover{color:var(--gold-light);background:var(--navy);}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--space-2xl);align-items:start;}
+.contact-info p{color:var(--muted);margin-bottom:var(--space-lg);font-weight:300;}
+.contact-detail{margin-bottom:var(--space-lg);}
+.contact-detail .lbl{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--gold);display:block;margin-bottom:0.3rem;}
+.contact-detail .val{font-size:1.05rem;color:var(--cream);}
+.contact-detail a:hover{color:var(--gold-light);}
+
+form{display:grid;gap:var(--space-lg);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);}
+.field{display:flex;flex-direction:column;}
+.field label{
+  font-size:0.72rem;
+  text-transform:uppercase;
+  letter-spacing:0.16em;
+  color:var(--muted);
+  margin-bottom:0.5rem;
+}
+.field input,.field select,.field textarea{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:0.85rem 1rem;
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;
+  transition:border-color 0.2s ease, background 0.2s ease;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(138,154,181,0.5);}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--gold);
+  background:rgba(201,151,58,0.04);
+}
+.field select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%238a9ab5' stroke-width='1.4' fill='none'/></svg>");
+  background-repeat:no-repeat;background-position:right 1rem center;}
+.field select option{background:var(--navy-mid);color:var(--cream);}
+.field textarea{resize:vertical;min-height:120px;}
+.form-note{font-size:0.78rem;color:var(--muted);}
+.form-msg{display:none;padding:1rem;border:1px solid var(--gold);border-radius:var(--radius);background:rgba(201,151,58,0.06);color:var(--gold-light);font-size:0.9rem;}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);padding:var(--space-2xl) 0 var(--space-lg);background:var(--navy);}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--space-xl);margin-bottom:var(--space-2xl);}
+.footer-col h5{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--gold);margin-bottom:var(--space-md);font-family:'DM Sans',sans-serif;font-weight:500;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:0.6rem;}
+.footer-col ul li a{color:var(--muted);font-size:0.9rem;transition:color 0.2s ease;}
+.footer-col ul li a:hover{color:var(--cream);}
+.footer-brand .logo{font-size:1.5rem;margin-bottom:var(--space-md);}
+.footer-brand p{color:var(--muted);font-size:0.9rem;font-weight:300;max-width:280px;}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:var(--space-lg);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  font-size:0.78rem;color:var(--muted);
+}
+.footer-bottom .reg{display:flex;gap:1.5rem;flex-wrap:wrap;}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease, transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .terecht-grid,.contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .wrap{width:92%;}
+  nav .wrap{width:92%;}
+  .nav-links{
+    position:fixed;top:64px;left:0;right:0;
+    flex-direction:column;align-items:flex-start;gap:0;
+    background:var(--navy);
+    border-bottom:1px solid var(--border);
+    padding:var(--space-md) 6%;
+    transform:translateY(-130%);
+    transition:transform 0.35s ease;
+    z-index:999;
+  }
+  .nav-links.open{transform:translateY(0);}
+  .nav-links a{padding:0.8rem 0;width:100%;border-bottom:1px solid var(--border);font-size:0.95rem;}
+  .nav-links .btn{margin-top:0.8rem;width:100%;text-align:center;border-bottom:none;}
+  .nav-toggle{display:block;}
+  .terecht-list{columns:1;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:var(--space-2xl) 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="cn">CN</span> <span class="fin">Finance</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#producten">Producten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#waarom">Waarom CN Finance</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="btn btn-primary">Offerte aanvragen</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-rings"><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow reveal">Onafhankelijk financieringsadvies</span>
+      <h1 class="reveal">Financiering<br><span class="gold">op maat.</span></h1>
+      <p class="hero-sub reveal">Van starterswoning tot vastgoedportefeuille — CN Finance is uw onafhankelijke intermediair. Snel, transparant en persoonlijk, met toegang tot meer dan 30 geldverstrekkers.</p>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn btn-primary">Vraag een offerte aan</a>
+        <a href="#producten" class="btn btn-secondary">Bekijk producten</a>
+      </div>
+      <ul class="hero-usps reveal">
+        <li>Snelle afhandeling</li>
+        <li>Persoonlijk &amp; flexibel</li>
+        <li>Volledig vrijblijvend</li>
+        <li>Landelijk werkzaam</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats" style="padding-top:0;padding-bottom:0;">
+  <div class="wrap" style="padding:var(--space-2xl) 0;">
+    <div class="stats-grid">
+      <div class="stat reveal"><span class="num" data-target="2.4" data-prefix="€" data-suffix="B+">€0</span><span class="label">Gefinancierd volume</span></div>
+      <div class="stat reveal"><span class="num" data-target="4800" data-suffix="+">0</span><span class="label">Tevreden klanten</span></div>
+      <div class="stat reveal"><span class="num" data-target="30" data-suffix="+">0</span><span class="label">Geldverstrekkers</span></div>
+      <div class="stat reveal"><span class="num" data-target="9.2" data-decimals="1">0</span><span class="label">Gemiddelde klantbeoordeling</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTEN ============ -->
+<section id="producten">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Onze producten</span>
+      <h2>Eén partner voor elke financieringsvraag</h2>
+      <p>Of u nu een woning koopt, uw bedrijf laat groeien of investeert in vastgoed — wij vergelijken het volledige aanbod en regelen het traject van aanvraag tot akkoord.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="icon-box">⌂</div>
+        <h3>Hypotheken</h3>
+        <p>Van starterswoning tot investeringspand. Wij vinden de beste hypotheek via meer dan 30 geldverstrekkers — ook voor de Spaanse markt.</p>
+        <a href="#contact" class="btn-ghost">Meer informatie →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box">◈</div>
+        <h3>Zakelijke leningen</h3>
+        <p>Financier uw groei, inventaris of bedrijfsovername met een zakelijke financiering op maat voor uw onderneming.</p>
+        <a href="#contact" class="btn-ghost">Meer informatie →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box">▣</div>
+        <h3>Vastgoedfinanciering</h3>
+        <p>Projectfinanciering, beleggingspand of vastgoedportefeuille — van plan tot realisatie, voor zowel starter als professional.</p>
+        <a href="#contact" class="btn-ghost">Meer informatie →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box">↻</div>
+        <h3>Herfinanciering</h3>
+        <p>Lagere lasten of een betere structuur? Wij sluiten uw bestaande financiering over en herstructureren uw portefeuille.</p>
+        <a href="#contact" class="btn-ghost">Meer informatie →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box">⊡</div>
+        <h3>Overbrugging</h3>
+        <p>Tijdelijk financieringstekort tussen aankoop en verkoop? Een overbruggingsfinanciering geeft u snel de ruimte om te handelen.</p>
+        <a href="#contact" class="btn-ghost">Meer informatie →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box">✦</div>
+        <h3>Financieel advies</h3>
+        <p>Onafhankelijk advies afgestemd op uw situatie. Wij ontzorgen u in de volledige administratieve afwikkeling van A tot Z.</p>
+        <a href="#contact" class="btn-ghost">Meer informatie →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERECHT VOOR ============ -->
+<section class="terecht">
+  <div class="wrap">
+    <div class="terecht-grid">
+      <div class="reveal">
+        <span class="eyebrow">U kunt bij ons terecht voor</span>
+        <h2 style="font-family:'Playfair Display';font-weight:700;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:var(--space-md);">Voor iedere belegger en ondernemer</h2>
+        <p style="color:var(--muted);font-weight:300;">Wij bemiddelen in financieringen voor zowel de startende als de professionele belegger en ondernemer. Door jarenlange ervaring bij financiers weten wij precies hoe een sterke aanvraag eruitziet.</p>
+      </div>
+      <ul class="terecht-list reveal">
+        <li>Beleggingspanden</li>
+        <li>Studentenpanden</li>
+        <li>Vastgoedportefeuille (her)financieren</li>
+        <li>Combinatiepanden</li>
+        <li>Vastgoed met bouwdepot</li>
+        <li>Transformatieprojecten</li>
+        <li>Verhuur en doorverkoop (flippen)</li>
+        <li>Winkel- en kantoorpanden</li>
+        <li>Bedrijfs- en horecapanden</li>
+        <li>Bedrijfsovername</li>
+        <li>Werkkapitaal</li>
+        <li>Spaanse hypotheken</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WERKWIJZE ============ -->
+<section id="werkwijze" class="proces">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Hoe werkt het</span>
+      <h2>Van aanvraag tot akkoord in vier stappen</h2>
+      <p>Een helder traject, met u als opdrachtgever altijd op de hoogte. Wij ontzorgen u volledig en sturen uw aanvraag binnen één dag door naar de financier.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h4>Kennismaking</h4>
+        <span class="step-tag">Gratis &amp; vrijblijvend</span>
+        <ul>
+          <li>Wij bespreken samen uw plannen</li>
+          <li>Wij bekijken uw gewenste financiering</li>
+          <li>Wij brengen de mogelijkheden in kaart</li>
+        </ul>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h4>Uitvoering</h4>
+        <span class="step-tag">Wij gaan aan de slag</span>
+        <ul>
+          <li>Na uw akkoord gaan wij aan de slag</li>
+          <li>Wij nemen u mee in het traject</li>
+          <li>Wij kiezen samen de gunstigste financier</li>
+        </ul>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h4>Uitwerking</h4>
+        <span class="step-tag">Van A tot Z geregeld</span>
+        <ul>
+          <li>Wij werken de financiering volledig uit</li>
+          <li>Wij dienen de aanvraag in bij de financier</li>
+          <li>Wij houden u op de hoogte van de status</li>
+        </ul>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">04</span>
+        <h4>Afsluiting</h4>
+        <span class="step-tag">Uw doel is bereikt</span>
+        <ul>
+          <li>Wij sturen de stukken naar de notaris</li>
+          <li>U ontvangt uw financiering</li>
+          <li>Wij blijven daarna voor u klaarstaan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAAROM ============ -->
+<section id="waarom" class="waarom">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Waarom CN Finance</span>
+      <h2>Deskundig, maar nooit afstandelijk</h2>
+      <p>Wij combineren vakkennis met persoonlijke aandacht. Direct, transparant en altijd gericht op het beste resultaat voor u.</p>
+    </div>
+    <div class="values">
+      <div class="value reveal">
+        <div class="icon-box">✦</div>
+        <h3>Professioneel</h3>
+        <p>Vakkennis staat voorop. Wij vertalen complexiteit altijd naar helder Nederlands, zonder onnodig jargon.</p>
+      </div>
+      <div class="value reveal">
+        <div class="icon-box">◎</div>
+        <h3>Persoonlijk</h3>
+        <p>Wij luisteren naar uw unieke situatie en bieden maatwerk in plaats van standaardoplossingen.</p>
+      </div>
+      <div class="value reveal">
+        <div class="icon-box">⌂</div>
+        <h3>Transparant</h3>
+        <p>Geen kleine lettertjes, geen verrassingen. Wij communiceren open over processen, kosten en verwachtingen.</p>
+      </div>
+      <div class="value reveal">
+        <div class="icon-box">↻</div>
+        <h3>Actiegericht</h3>
+        <p>Elke stap heeft een doel. Wij werken snel en oplossingsgericht naar uw financieringsdoel toe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Klantervaringen</span>
+      <h2>Wat onze klanten zeggen</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review reveal">
+        <span class="quote-mark">"</span>
+        <p>CN Finance heeft ons geholpen een complexe zakelijke lening rond te krijgen. Binnen twee weken hadden we het akkoord op tafel.</p>
+        <div class="review-author">
+          <div class="avatar">MV</div>
+          <div>
+            <span class="name">Mark van der Berg</span><br>
+            <span class="role">Directeur, Van der Berg Logistiek</span>
+          </div>
+        </div>
+      </div>
+      <div class="review reveal">
+        <span class="quote-mark">"</span>
+        <p>Als starter op de woningmarkt nam het team van CN Finance alle stress weg en vond een hypotheek die ik zelf nooit had gevonden.</p>
+        <div class="review-author">
+          <div class="avatar">SJ</div>
+          <div>
+            <span class="name">Sophie Janssen</span><br>
+            <span class="role">Particulier klant, Amsterdam</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GELDVERSTREKKERS ============ -->
+<section class="lenders">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ons netwerk</span>
+      <h2>Toegang tot 30+ geldverstrekkers</h2>
+      <p style="margin:0 auto;">Wij werken onafhankelijk samen met banken, vastgoedfinanciers en crowdfundingplatforms — vaak voordeliger en altijd sneller dan rechtstreeks.</p>
+    </div>
+    <div class="lender-grid reveal">
+      <div class="lender">RNHB</div>
+      <div class="lender">NIBC</div>
+      <div class="lender">ABN AMRO</div>
+      <div class="lender">ING</div>
+      <div class="lender">Rabobank</div>
+      <div class="lender">Domivest</div>
+      <div class="lender">Mogelijk</div>
+      <div class="lender">Nestr</div>
+      <div class="lender">Solid</div>
+      <div class="lender">DCMF</div>
+      <div class="lender">Collin</div>
+      <div class="lender">Casarion</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="terecht">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Neem contact op</span>
+        <h2 style="font-family:'Playfair Display';font-weight:700;font-size:clamp(2rem,4vw,3rem);margin-bottom:var(--space-md);">Gratis intakegesprek, zonder verplichtingen</h2>
+        <p>Wij helpen u graag de beste financiering te vinden. Laat uw gegevens achter en wij nemen binnen één werkdag contact met u op.</p>
+        <div class="contact-detail">
+          <span class="lbl">E-mailadres</span>
+          <span class="val"><a href="mailto:info@cnfinance.nl">info@cnfinance.nl</a></span>
+        </div>
+        <div class="contact-detail">
+          <span class="lbl">Telefoon</span>
+          <span class="val"><a href="tel:+31000000000">+31 (0)00 000 00 00</a></span>
+        </div>
+        <div class="contact-detail">
+          <span class="lbl">Bereikbaarheid</span>
+          <span class="val">Ma t/m vrij 9.00–18.00 uur<br><span style="color:var(--muted);font-size:0.92rem;">'s Avonds en in het weekend flexibel</span></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="voornaam">Voornaam</label>
+              <input type="text" id="voornaam" name="voornaam" placeholder="Uw voornaam" required>
+            </div>
+            <div class="field">
+              <label for="achternaam">Achternaam</label>
+              <input type="text" id="achternaam" name="achternaam" placeholder="Uw achternaam" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl" required>
+          </div>
+          <div class="field">
+            <label for="type">Type financiering</label>
+            <select id="type" name="type" required>
+              <option value="" disabled selected>Selecteer een product</option>
+              <option>Hypotheek</option>
+              <option>Zakelijke lening</option>
+              <option>Vastgoedfinanciering</option>
+              <option>Herfinanciering</option>
+              <option>Overbrugging</option>
+              <option>Financieel advies</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bericht">Bericht</label>
+            <textarea id="bericht" name="bericht" placeholder="Vertel ons kort over uw plannen..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Verstuur aanvraag</button>
+          <p class="form-note">Uw gegevens worden vertrouwelijk behandeld en uitsluitend gebruikt om contact met u op te nemen.</p>
+          <div class="form-msg" id="formMsg">Bedankt voor uw aanvraag. Wij nemen binnen één werkdag contact met u op.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="logo"><span class="cn">CN</span> <span class="fin">Finance</span></div>
+        <p>Uw onafhankelijke intermediair in hypotheken, zakelijke leningen en vastgoedfinanciering.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Producten</h5>
+        <ul>
+          <li><a href="#producten">Hypotheken</a></li>
+          <li><a href="#producten">Zakelijke leningen</a></li>
+          <li><a href="#producten">Vastgoedfinanciering</a></li>
+          <li><a href="#producten">Herfinanciering</a></li>
+          <li><a href="#producten">Overbrugging</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Bedrijf</h5>
+        <ul>
+          <li><a href="#waarom">Waarom CN Finance</a></li>
+          <li><a href="#werkwijze">Werkwijze</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:info@cnfinance.nl">info@cnfinance.nl</a></li>
+          <li><a href="tel:+31000000000">+31 (0)00 000 00 00</a></li>
+          <li style="color:var(--muted);">Ma–vrij 9.00–18.00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CN Finance — Alle rechten voorbehouden</span>
+      <div class="reg">
+        <span>KvK: 00000000</span>
+        <span>AFM: 00000000</span>
+        <a href="#">Privacybeleid</a>
+        <a href="#">Algemene voorwaarden</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Mobile nav ----
+const navToggle=document.getElementById('navToggle');
+const navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// ---- Scroll reveal ----
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      e.target.style.transitionDelay=(Math.min(i,4)*0.07)+'s';
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+// ---- Stat counters ----
+function animateCount(el){
+  const target=parseFloat(el.dataset.target);
+  const decimals=parseInt(el.dataset.decimals||0);
+  const prefix=el.dataset.prefix||'';
+  const suffix=el.dataset.suffix||'';
+  const dur=1800;const start=performance.now();
+  function frame(now){
+    const p=Math.min((now-start)/dur,1); // linear easing
+    let val=target*p;
+    let out;
+    if(target>=1000){out=Math.floor(val).toLocaleString('nl-NL');}
+    else{out=val.toFixed(decimals).replace('.',',');}
+    el.textContent=prefix+out+(p===1?suffix:'');
+    if(p<1)requestAnimationFrame(frame);
+    else el.textContent=prefix+(target>=1000?Math.round(target).toLocaleString('nl-NL'):target.toFixed(decimals).replace('.',','))+suffix;
+  }
+  requestAnimationFrame(frame);
+}
+const statObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCount(e.target.querySelector('.num'));
+      statObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.stat').forEach(el=>statObserver.observe(el));
+
+// ---- Form ----
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('formMsg').style.display='block';
+  this.querySelector('button[type=submit]').textContent='Verzonden ✓';
+  setTimeout(()=>{
+    this.reset();
+    this.querySelector('button[type=submit]').textContent='Verstuur aanvraag';
+  },400);
+});
+
+// ---- Nav background on scroll ----
+const navEl=document.querySelector('nav');
+window.addEventListener('scroll',()=>{
+  navEl.style.background = window.scrollY>40 ? 'rgba(10,22,40,0.92)' : 'rgba(10,22,40,0.72)';
+});
+</script>
+</body>
+</html>
